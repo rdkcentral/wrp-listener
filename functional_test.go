@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/rdkcentral/wrp-listener/event"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/xmidt-org/webhook-schema"
-	"github.com/xmidt-org/wrp-listener/event"
 )
 
 func TestNormalUsage(t *testing.T) {
