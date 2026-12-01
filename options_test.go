@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/rdkcentral/wrp-listener/event"
 	"github.com/stretchr/testify/assert"
 	"github.com/xmidt-org/webhook-schema"
-	"github.com/xmidt-org/wrp-listener/event"
 )
 
 func TestOptionStrings(t *testing.T) {

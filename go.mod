@@ -1,4 +1,4 @@
-module github.com/xmidt-org/wrp-listener
+module github.com/rdkcentral/wrp-listener
 
 go 1.24
 

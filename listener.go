@@ -18,9 +18,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/rdkcentral/wrp-listener/event"
 	"github.com/xmidt-org/eventor"
 	"github.com/xmidt-org/webhook-schema"
-	"github.com/xmidt-org/wrp-listener/event"
 )
 
 const (

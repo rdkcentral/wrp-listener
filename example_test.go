@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
+	listener "github.com/rdkcentral/wrp-listener"
 	"github.com/xmidt-org/webhook-schema"
-	listener "github.com/xmidt-org/wrp-listener"
 )
 
 func startFakeListener() *httptest.Server {
