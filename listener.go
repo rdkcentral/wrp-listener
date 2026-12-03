@@ -18,8 +18,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/rdkcentral/eventor"
 	"github.com/rdkcentral/wrp-listener/event"
-	"github.com/xmidt-org/eventor"
 	"github.com/xmidt-org/webhook-schema"
 )
 
