@@ -5,7 +5,7 @@ go 1.24
 require (
 	github.com/rdkcentral/eventor v1.0.55
 	github.com/stretchr/testify v1.12.1
-	github.com/xmidt-org/webhook-schema v0.1.0
+	github.com/xmidt-org/webhook-schema v0.2.9
 )
 
 require (
