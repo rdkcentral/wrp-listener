@@ -71,6 +71,12 @@ linters:
           - unparam
           - forcetypeassert
         path: _test.go
+      # RegistrationV1/DeliveryConfig are deprecated in webhook-schema in favour
+      # of RegistrationV2, but V1 is the format this listener registers with.
+      # Moving to V2 is a wire-format change, not a lint fix.
+      - linters:
+          - staticcheck
+        text: 'SA1019: .*webhook-schema\.(RegistrationV1|DeliveryConfig) is'
     paths:
       - third_party$
       - builtin$
