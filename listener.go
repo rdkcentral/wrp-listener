@@ -19,8 +19,8 @@ import (
 	"time"
 
 	"github.com/rdkcentral/eventor"
+	"github.com/rdkcentral/webhook-schema"
 	"github.com/rdkcentral/wrp-listener/event"
-	"github.com/xmidt-org/webhook-schema"
 )
 
 const (
@@ -34,7 +34,7 @@ const (
 type Listener struct {
 	m                     sync.RWMutex
 	wg                    sync.WaitGroup
-	registration          *webhook.Registration
+	registration          *webhook.RegistrationV1
 	webhookURL            string
 	registrationOpts      []webhook.Option
 	interval              time.Duration
@@ -66,7 +66,7 @@ type Option interface {
 type CancelEventListenerFunc func()
 
 // New creates a new webhook listener with the given registration and options.
-func New(url string, r *webhook.Registration, opts ...Option) (*Listener, error) {
+func New(url string, r *webhook.RegistrationV1, opts ...Option) (*Listener, error) {
 	if r == nil {
 		return nil, fmt.Errorf("%w: registration is required", ErrInput)
 	}
@@ -108,7 +108,7 @@ func New(url string, r *webhook.Registration, opts ...Option) (*Listener, error)
 	}
 	vOpts = append(vOpts, l.registrationOpts...)
 
-	err := l.registration.Validate(vOpts...)
+	err := webhook.Validators(vOpts).Validate(l.registration)
 	if err != nil {
 		return nil, errors.Join(err, fmt.Errorf("%w: invalid registration", ErrInput))
 	}

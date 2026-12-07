@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/rdkcentral/webhook-schema"
 	listener "github.com/rdkcentral/wrp-listener"
-	"github.com/xmidt-org/webhook-schema"
 )
 
 type eventListener struct {
@@ -77,7 +77,7 @@ func main() {
 
 	// Create the listener.
 	whl, err := listener.New(webhookURL,
-		&webhook.Registration{
+		&webhook.RegistrationV1{
 			Config: webhook.DeliveryConfig{
 				ReceiverURL: receiverURL,
 				ContentType: contentType,

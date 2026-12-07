@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/rdkcentral/webhook-schema"
 	"github.com/rdkcentral/wrp-listener/event"
-	"github.com/xmidt-org/webhook-schema"
 )
 
 // Interval is an option that sets the interval to wait between webhook

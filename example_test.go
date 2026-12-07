@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/rdkcentral/webhook-schema"
 	listener "github.com/rdkcentral/wrp-listener"
-	"github.com/xmidt-org/webhook-schema"
 )
 
 func startFakeListener() *httptest.Server {
@@ -25,7 +25,7 @@ func startFakeListener() *httptest.Server {
 				body, _ := io.ReadAll(r.Body)
 				r.Body.Close()
 
-				var reg webhook.Registration
+				var reg webhook.RegistrationV1
 				_ = json.Unmarshal(body, &reg)
 
 				w.WriteHeader(http.StatusOK)
@@ -70,7 +70,7 @@ func Example_eventListener_BasicAuth() {
 	defer server.Close()
 
 	// Create the listener.
-	r := webhook.Registration{
+	r := webhook.RegistrationV1{
 		Config: webhook.DeliveryConfig{
 			ContentType: "application/json",
 		},
@@ -119,7 +119,7 @@ func Example_eventListener_BearerAuth() {
 	defer server.Close()
 
 	// Create the listener.
-	r := webhook.Registration{
+	r := webhook.RegistrationV1{
 		Config: webhook.DeliveryConfig{
 			ContentType: "application/json",
 		},

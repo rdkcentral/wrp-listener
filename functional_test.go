@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/rdkcentral/webhook-schema"
 	"github.com/rdkcentral/wrp-listener/event"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/xmidt-org/webhook-schema"
 )
 
 func TestNormalUsage(t *testing.T) {
@@ -36,7 +36,7 @@ func TestNormalUsage(t *testing.T) {
 				assert.NoError(err)
 				r.Body.Close()
 
-				var reg webhook.Registration
+				var reg webhook.RegistrationV1
 				err = json.Unmarshal(body, &reg)
 				assert.NoError(err)
 
@@ -58,7 +58,7 @@ func TestNormalUsage(t *testing.T) {
 	// Create the listener.
 	whl, err := New(
 		server.URL,
-		&webhook.Registration{
+		&webhook.RegistrationV1{
 			Events: []string{
 				"foo",
 			},
@@ -127,7 +127,7 @@ func TestNormalUsageCancelWithContext(t *testing.T) {
 				assert.NoError(err)
 				r.Body.Close()
 
-				var reg webhook.Registration
+				var reg webhook.RegistrationV1
 				err = json.Unmarshal(body, &reg)
 				assert.NoError(err)
 
@@ -151,7 +151,7 @@ func TestNormalUsageCancelWithContext(t *testing.T) {
 	// Create the listener.
 	whl, err := New(
 		server.URL,
-		&webhook.Registration{
+		&webhook.RegistrationV1{
 			Events: []string{
 				"foo",
 			},
@@ -202,7 +202,7 @@ func TestSingleShotUsage(t *testing.T) {
 				assert.NoError(err)
 				r.Body.Close()
 
-				var reg webhook.Registration
+				var reg webhook.RegistrationV1
 				err = json.Unmarshal(body, &reg)
 				assert.NoError(err)
 
@@ -226,7 +226,7 @@ func TestSingleShotUsage(t *testing.T) {
 	// Create the listener.
 	whl, err := New(
 		server.URL,
-		&webhook.Registration{
+		&webhook.RegistrationV1{
 			Events: []string{
 				"foo",
 			},
@@ -305,7 +305,7 @@ func TestFailedHTTPCall(t *testing.T) {
 	// Create the listener.
 	whl, err := New(
 		server.URL,
-		&webhook.Registration{
+		&webhook.RegistrationV1{
 			Events: []string{
 				"foo",
 			},
@@ -340,7 +340,7 @@ func TestFailedAuthCheck(t *testing.T) {
 	// Create the listener.
 	whl, err := New(
 		"http://example.com",
-		&webhook.Registration{
+		&webhook.RegistrationV1{
 			Events: []string{
 				"foo",
 			},
@@ -382,7 +382,7 @@ func TestFailedNewRequest(t *testing.T) {
 	// Create the listener.
 	whl, err := New(
 		"//invalid::localhost/:99999",
-		&webhook.Registration{
+		&webhook.RegistrationV1{
 			Events: []string{
 				"foo",
 			},
@@ -416,7 +416,7 @@ func TestCancelListener(t *testing.T) {
 	// Create the listener.
 	whl, err := New(
 		"//invalid::localhost/:99999",
-		&webhook.Registration{
+		&webhook.RegistrationV1{
 			Events: []string{
 				"foo",
 			},
@@ -459,7 +459,7 @@ func TestFailedConnect(t *testing.T) {
 	// Create the listener.
 	whl, err := New(
 		server.URL,
-		&webhook.Registration{
+		&webhook.RegistrationV1{
 			Events: []string{
 				"foo",
 			},
@@ -519,7 +519,7 @@ func TestFailsAfterABit(t *testing.T) {
 	// Create the listener.
 	whl, err := New(
 		server.URL,
-		&webhook.Registration{
+		&webhook.RegistrationV1{
 			Events: []string{
 				"foo",
 			},

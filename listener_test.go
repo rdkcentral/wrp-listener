@@ -10,17 +10,17 @@ import (
 	"testing"
 	"time"
 
+	"github.com/rdkcentral/webhook-schema"
 	"github.com/rdkcentral/wrp-listener/event"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/xmidt-org/webhook-schema"
 )
 
 type vador func(*assert.Assertions, *Listener)
 
 type newTest struct {
 	description    string
-	r              webhook.Registration
+	r              webhook.RegistrationV1
 	noRegistration bool
 	noURL          bool
 	opt            Option
@@ -43,7 +43,7 @@ func vadorAcceptedSecrets(ok ...string) vador {
 	}
 }
 
-var validWHR = webhook.Registration{
+var validWHR = webhook.RegistrationV1{
 	Duration: webhook.CustomDuration(5 * time.Minute),
 }
 
@@ -293,7 +293,7 @@ func TestTokenize(t *testing.T) {
 			opts := append(append([]Option{}, tc.opts...), tc.opt)
 			whl, err := New(
 				"http://example.com",
-				&webhook.Registration{
+				&webhook.RegistrationV1{
 					Duration: webhook.CustomDuration(5 * time.Minute),
 				},
 				opts...,
@@ -441,7 +441,7 @@ func TestAuthorize(t *testing.T) {
 			opts := append(append([]Option{}, tc.opts...), tc.opt)
 			whl, err := New(
 				"http://example.com",
-				&webhook.Registration{
+				&webhook.RegistrationV1{
 					Duration: webhook.CustomDuration(5 * time.Minute),
 				},
 				opts...,

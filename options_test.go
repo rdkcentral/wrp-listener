@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/rdkcentral/webhook-schema"
 	"github.com/rdkcentral/wrp-listener/event"
 	"github.com/stretchr/testify/assert"
-	"github.com/xmidt-org/webhook-schema"
 )
 
 func TestOptionStrings(t *testing.T) {
@@ -218,7 +218,7 @@ func TestRegistrationOpts(t *testing.T) {
 			opt:         WebhookOpts(webhook.DeviceIDRegexMustCompile()),
 		}, {
 			description: "assert RegistrationOpts() works, catching an error",
-			r: webhook.Registration{
+			r: webhook.RegistrationV1{
 				Duration: webhook.CustomDuration(5 * time.Minute),
 				Matcher: webhook.MetadataMatcherConfig{
 					DeviceID: []string{"invalid \\\\("},
