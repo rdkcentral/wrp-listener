@@ -1,9 +1,9 @@
 github.com/rdkcentral/eventor v1.0.55 h1:RQVwoG1v28xw9vGsKNCSlshscBdkkGvuA6hlq2NNZlQ=
 github.com/rdkcentral/eventor v1.0.55/go.mod h1:KhQoWpaYcjoDxtrcVPuM0o/XwCtSI0+HQ6PxOAYYCOY=
-github.com/rdkcentral/urlegit v0.1.34 h1:ixrLtHzPPdTZOQ/+npnGDl7FTV4pjkkKUOabbkHCSN4=
-github.com/rdkcentral/urlegit v0.1.34/go.mod h1:lMFALFJODrG95cx3PwCf+Gl/BCMWYGUQUy7aRp8kD5M=
-github.com/rdkcentral/webhook-schema v0.2.11 h1:O0NC2+3l/ZGRkieitFEAHVFyuJym3gC4inES8zuuWXA=
-github.com/rdkcentral/webhook-schema v0.2.11/go.mod h1:JUPkffNfWdXfVWU3bNOjeSZ4UhpBYLXePGjV+F+olEU=
+github.com/rdkcentral/urlegit v0.1.35 h1:mpAVvzeQs6eEFxBkfPhnZJRotlPhA/puZZjxIgvMy5o=
+github.com/rdkcentral/urlegit v0.1.35/go.mod h1:lMFALFJODrG95cx3PwCf+Gl/BCMWYGUQUy7aRp8kD5M=
+github.com/rdkcentral/webhook-schema v0.2.12 h1:ANFT4kIf5aW01/BiSjQzYCQu2ZvQHDwJIU9Fg0hMnFE=
+github.com/rdkcentral/webhook-schema v0.2.12/go.mod h1:QRaLBe/Srk6XDy//RjnsYhf+Jk6JwFvmPPCHSeS4R+E=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
